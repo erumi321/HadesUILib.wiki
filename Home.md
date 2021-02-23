@@ -1,0 +1,8 @@
+Welcome to the HadesUILib wiki!
+
+The purpose of this is to provide information to modders on creating and managing UI elements in their mods.
+
+Documentation:
+* Sliders
+* Dropdowns
+
