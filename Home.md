@@ -4,5 +4,5 @@ The purpose of this is to provide information to modders on creating and managin
 
 Documentation:
 * [Sliders](https://github.com/erumi321/HadesUILib/wiki/Sliders)
-* Dropdowns
+* [Dropdowns](https://github.com/erumi321/HadesUILib/wiki/Dropdowns)
 
