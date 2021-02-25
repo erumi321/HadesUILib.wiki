@@ -88,7 +88,8 @@ This will create a new slider and mySlider will be the object that is created.
 # Radial Menu Functions
 To call any function type ErumiUILib.RadialMenu.FunctionName(Arguments)
 |Function Name|Arguments|Description|
-|Expand| Radial Menu Object, (Optional Bool) Ignore time| Shows the buttons of the menu, if Ignore time is true then the buttons will instantly be created ignoring CreationTime|
+|--|--|--|
+|Expand| Radial Menu Object, (Optional Bool) Ignore time | Shows the buttons of the menu, if Ignore time is true then the buttons will instantly be created ignoring CreationTime|
 |Collapse| Radial Menu Object, (Optional Bool) Ignore time | Removes the buttons of the menu, if Ignore time is true then the buttons will instantly be destroyed ignoring CreationTime|
 |GetEntries| Radial Menu Object | Returns all the items of the passed in object that are enabled|
 |NewEntry| Radial Menu Object, Item (see above table) | Inserts the item into the radial menu's item list, will refresh the menu if it is expanded|
