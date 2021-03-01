@@ -6,4 +6,6 @@ Documentation:
 * [Sliders](https://github.com/erumi321/HadesUILib/wiki/Sliders)
 * [Dropdowns](https://github.com/erumi321/HadesUILib/wiki/Dropdowns)
 * [Radial Menus](https://github.com/erumi321/HadesUILib/wiki/Radial-Menus)
+* [OSK](https://github.com/erumi321/HadesUILib/wiki/On-Screen-Keyboard)
+* [Textfields](https://github.com/erumi321/HadesUILib/wiki/Text-Boxes)
 
