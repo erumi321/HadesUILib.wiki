@@ -52,7 +52,7 @@ To create a new Radial Menu call:
 		},
 	}})
 ```
-This will create a new slider and mySlider will be the object that is created.
+This will create a new radial and myRadialMenu will be the object that is created.
 |Field Name|Type|Description|
 |----------|----|-----------|
 |Name| String | The name of the Radial menu having a unique name is better as if 2+ radial menushave the same name only the most recently created one will be interactable|
