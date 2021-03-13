@@ -71,3 +71,4 @@ To call any function type ErumiUILib.Dropdown.FunctionName(Arguments)
 |Destroy| A Dropdown Object| Destroys the dropdown object and all children elements|
 |DisableDropdown| A Dropdown Object| Disables the dropdown to prevent clicking on it and changes the text currently displayed to 0.2 alpha|
 |EnableDropdown| A Dropdown Object| Enables the dropdown to and changes the text currently displayed to 1 alpha|
+|Destroy| A Dropdown Object| Destroys the dropdown and all children components|
