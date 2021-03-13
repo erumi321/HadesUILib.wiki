@@ -1,22 +1,29 @@
 # Creation
 To create a new Keyboard call:
 ```lua
+ErumiUILib.Keyboard.RegisterLayout("simpleCalc", {
+                  {Text = [[7 8 9]], Offset = 150},
+                  {Text = [[4 5 6 + ]], Offset = 100},
+                  {Text = [[1 2 3 - ]], Offset = 100},
+                  {Text = [[0 . = <||\]], Offset = 70 },
+                })
 local myKeyboard = ErumiUILib.Keyboard.CreateKeyboard(screen,{ 
 		Name = "Keyboard1",
 		Group = "Combat_Menu",
 		Width = {Start = 320, End = 1680},
 		Height = {Start = 780, End = 900},
-		Layout = {Style = "Custom", args ={
-                  {Text = [[7 8 9]], Offset = 150},
-                  {Text = [[4 5 6 + ]], Offset = 100},
-                  {Text = [[1 2 3 - ]], Offset = 100},
-                  {Text = [[0 . = <||/]], Offset = 70 },
-                }},
+		Layout = {Style = "simpleCalc"},
 		X = {Start = 960, End = 960},
 		Y = {Start = 1260, End = 905},
 		BackgroundScale = {X = 0.75, Y = 0.3333333333333333333333},
 		Colors = {Background = {0.5, 0.5, 0.5, 1}, Text = {1,1,1,1}, ShiftPressed = {0.988, 0.792, 0.247, 1}},
 		CreationTime = 0.5,
+                ExpandCallback = function(keyboard)
+                 DebugPrint({Text = "Wow expansion!")}
+                end,
+                CollapseCallback = function(keyboard)
+                 DebugPrint({Text = "Wow collapsion!")}
+                end,
 		KeyPressedFunction = function(keyboard, key)
 			ErumiUILib.Textbox.Write(myTextBox, key)
 		end,
@@ -40,6 +47,9 @@ local myKeyboard = ErumiUILib.Keyboard.CreateKeyboard(screen,{
 			Right = function (keyboard)
 				ErumiUILib.Textbox.SetCursorPosition(myTextBox, myTextBox.cursorPosition + 1)
 			end,
+			Clear = function (keyboard)
+				ErumiUILib.Textbox.SetText(myTextBox,"")
+			end,
 		}
 	})
 ```
@@ -56,6 +66,8 @@ This will create a new Keyboard and myKeyboard will be the object that is create
 |Colors| Table(Colors only) | The colors of the different UI elemetns <br />Background: The color of  the keyboard's background rectangle<br />Text: The color of the text on the buttons<br />ShiftPressed: The color of the shift key text when shift is pressed|
 |TooltipStyle| Table (see below) | The options of where to create a tooltip when hovering over the radial menu buttons, defaults to Center if nil|
 |CreationTime| Int | The time it for the keyboard to slide up or down when expanding, 0 is instant|
+|ExpandCallback| function | Calls the function on expansion|
+|CollapseCallback| function | Calls the function on collapse|
 |KeyPressedFunction| Function(keyboard, key)| Runs anytime a non-special key is pressed, keyboard is the keyboard object and key is the string of the key pressed|
 |SpecialKeys| Table(all functions) | The different functions performed by the special keys when pressed, all functions are passed the keyboard object. Applicable special keys are: Shift, Back, Enter, Close, Left, and Right|
 
@@ -63,13 +75,14 @@ This will create a new Keyboard and myKeyboard will be the object that is create
 The style is a table consisting of tables. Each of these sub-tables is one line on the keyboard. It is advised that you put all these strings in [[ ]] as that allows for escape sequences to be ignored. To create a line the string consists of 2 character chunks. These chunks are (lowercase)(uppercase) like: "aA". If the 2nd character is a space, then the 1st character will always be displayed. Special keys have their own commands to display in the keyboard (see table below). Unfortunately, [, {, and @ cannot be displayed inside the keyboard for whatever reason.
 |Special Key Name|Command|
 |----------|----|
-|Enter| <\| |
-|Backspace| <-|
-|Shift| \|\| |
-|Space| "  "(2 spaces) |
-|Close| \|/ |
-|Left Arrow| <<|
-|Right Arrow| >>|
+|Enter|<\||
+|Backspace|<-|
+|Shift|\|\||
+|Space|"  "(2 spaces)|
+|Clear|\|/|
+|Close|\|\  |
+|Left Arrow|<<|
+|Right Arrow|>>|
 
 ### Items
 |Field Name|args|Description|
@@ -87,4 +100,6 @@ To call any function type ErumiUILib.Keyboard.FunctionName(Arguments)
 |--|--|--|
 |Expand| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard expansion is instant)| Slides the keyboard from the starting x and y to the ending x and y stated in the args, then creates the buttons|
 |Collapse| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard collapse is instant)| Deletes the buttons, then slides the keyboard from the ending x and y to the starting x and y stated in the args| 
-|Refresh| keyboard (the keyboard object that your expanding)| Runs `ErumiUILib.Keyboard.Collapse(keyboard, true)`<br />`ErumiUILib.Keyboard.Expand(keyboard, true)`
+|Refresh| keyboard (the keyboard object that your expanding)| Runs `ErumiUILib.Keyboard.Collapse(keyboard, true)`<br />`ErumiUILib.Keyboard.Expand(keyboard, true)`|
+|RegisterLayout| string, Layout (see above)| Registers a layout corresponding to name so that you can reference it later when creating keyboards|
+|Destroy| A Keyboard Object| Destroys the keyboard and all children components|
