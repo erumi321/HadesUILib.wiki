@@ -46,3 +46,9 @@ ErumiUILib.Slider.CreateListener, mySlider, {
 |eventIndex| Bool | When the slider rests on that exact value, unless OnPass is true, then it will call sliderEvent, AlwaysUpdate has priority so if it is true, this is disregarded|
 |sliderEvent| Function | The function run when the criteria set in the fields above is true <br />* sliderProgress: A table with the values index ( the index of the button pressed, 1 is the first button, up to the number of buttons you have, from left to right) and percentage (The percentage of the slider filled from 0% to 100%) <br />* sliderEventArgs: the same as the sliderEventArgs passed in in the CreateListener function <br />* slider: the slider object|
 |sliderEventArgs| Anything | passed into the sliderEvent as the 2nd argument|
+
+You can also call:
+```
+ErumiUILib.Slider.Destroy(sliderObject)
+```
+This will destroy the slider object and all its children components
