@@ -68,3 +68,6 @@ To call any function type ErumiUILib.Dropdown.FunctionName(Arguments)
 |DelEntry| A Dropdown Object, Int or String| Deletes an item in the passed in Dropdown's item list as long as it isn't currently selected and then refreshes the dropdown if its expanded <br />Int: Deletes the entry at the index of the passed in int <br />String: Deletes the entry with the same text value as the passed in string|
 |DisableEntry| A Dropdown Object, Int or String| Disables an item in the passed in Dropdown's item list as long as it isn't currently selected and then refreshes the dropdown if its expanded <br />Int: Disables the entry at the index of the passed in int <br />String: Disables the entry with the same text value as the passed in string|
 |EnableEntry| A Dropdown Object, Int or String| Enables an item in the passed in Dropdown's item list and then refreshes the dropdown if its expanded <br />Int: Enables the entry at the index of the passed in int <br />String: Enables the entry with the same text value as the passed in string|
+|Destroy| A Dropdown Object| Destroys the dropdown object and all children elements|
+|DisableDropdown| A Dropdown Object| Disables the dropdown to prevent clicking on it and changes the text currently displayed to 0.2 alpha|
+|EnableDropdown| A Dropdown Object| Enables the dropdown to and changes the text currently displayed to 1 alpha|
