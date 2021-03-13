@@ -98,8 +98,8 @@ The style is a table consisting of tables. Each of these sub-tables is one line 
 To call any function type ErumiUILib.Keyboard.FunctionName(Arguments)
 |Function Name|Arguments|Description|
 |--|--|--|
-|Expand| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard expansion is instant)| Slides the keyboard from the starting x and y to the ending x and y stated in the args, then creates the buttons|
-|Collapse| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard collapse is instant)| Deletes the buttons, then slides the keyboard from the ending x and y to the starting x and y stated in the args| 
-|Refresh| keyboard (the keyboard object that your expanding)| Runs `ErumiUILib.Keyboard.Collapse(keyboard, true)`<br />`ErumiUILib.Keyboard.Expand(keyboard, true)`|
+|Expand| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard expansion is instant), ignoreCallback (optional bool if ExpandCallback is ignored)| Slides the keyboard from the starting x and y to the ending x and y stated in the args, then creates the buttons|
+|Collapse| keyboard (the keyboard object that your expanding), instant (optional bool if keyboard collapse is instant), ignoreCallback (optional bool if CollapseCallback is ignored)| Deletes the buttons, then slides the keyboard from the ending x and y to the starting x and y stated in the args| 
+|Refresh| keyboard (the keyboard object that your expanding)| Runs `ErumiUILib.Keyboard.Collapse(keyboard, true, true)`<br />`ErumiUILib.Keyboard.Expand(keyboard, true, true)`|
 |RegisterLayout| string, Layout (see above)| Registers a layout corresponding to name so that you can reference it later when creating keyboards|
 |Destroy| A Keyboard Object| Destroys the keyboard and all children components|
