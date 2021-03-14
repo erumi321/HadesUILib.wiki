@@ -1,39 +1,43 @@
 #Creation
 To create a new Dropdown call:
 ```lua
-local myDropdown = ErumiUILib.Dropdown.CreateDropdown(
-	screen, {
-		Name = "MyDropdown", 
-		Group = "Combat_Menu",
-		Scale = {X = 1, Y = 1},
-		Padding = {X = 0, Y = 5},
-		X = itemLocationX, Y = itemLocationY,
-		GeneralOffset = {X = -375, Y = -25},
-		GeneralFontSize = 15,
-		Items = {
-			["Default"] = {
-				event = function(dropdown)
-					DebugPrint({Text = "Default"})
-				end,
-                               Text = "Default"
+	local myDropdown = ErumiUILib.Dropdown.CreateDropdown(
+		screen, {
+			Name = "MyDropdown", 
+			Group = "Combat_Menu",
+			Scale = {X = 1, Y = 1},
+			Padding = {X = 0, Y = 5},
+			X = itemLocationX, Y = itemLocationY,
+			GeneralOffset = {X = -375, Y = -25},
+			GeneralFontSize = 15,
+			Justification = "Left",
+			Font = "AlegreyaSansSCBold",
+			Items = {
+				["Default"] = {
+					event = function(dropdown)
+						DebugPrint({Text = "Default"})
+					end,
+					Text = "Default"
+				},
+				{
+					event = function(dropdown)
+						DebugPrint({Text = "Option 1"})
+					end,
+					IsEnabled = false,
+					Text = "Entry 1",
+					Offset = {X = 0, Y = 0},
+					Juestification = "Center"
+				},
+				{
+					event = function(dropdown)
+					DebugPrint({Text = "Option 2"})
+					end,
+					Text = "Entry 2",
+					FontSize = 20,
+					Font = "MonospaceTypewriterBold"
+				},
 			},
-			{
-				event = function(dropdown)
-					DebugPrint({Text = "Option 1"})
-				end,
-				IsEnabled = false,
-				Text = "Entry 1",
-				Offset = {X = 0, Y = 0}
-			},
-			{
-				event = function(dropdown)
-				DebugPrint({Text = "Option 2"})
-				end,
-				Text = "Entry 2",
-				FontSize = 20,
-			},
-		},
-	})
+		})
 ```
 This will create a new UI element, and myDropdown will be the object of that element
 |Field Name|Type|Description|
