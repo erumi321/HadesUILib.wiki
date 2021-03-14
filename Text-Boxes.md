@@ -1,7 +1,7 @@
 # Creation
 To create a new Textbox call:
 ```lua
-		local myTextBox = ErumiUILib.Textbox.CreateTextbox(screen, {
+   local myTextBox = ErumiUILib.Textbox.CreateTextbox(screen, {
 		Name = "Keyboard1",
 		Group = "Combat_Menu",
 		X = 900,
@@ -21,7 +21,8 @@ To create a new Textbox call:
 		CursorSpacing = 10,
 		OnFocus = function (textbox)
 			ErumiUILib.Keyboard.Expand(myKeyboard)
-		end
+		end,
+                MaxLength = 7,
 	})
 ```
 This will create a new Textbox and myTextbox will be the object that is created.
@@ -39,6 +40,7 @@ This will create a new Textbox and myTextbox will be the object that is created.
 |CursorColor| Color | The color of the cursor|
 |CursorSpacing| Int | The space from one character to the cursor|
 |OnFocus| Function(textbox object) | Runs the function when the textbox is clicked on,  is passed the textbox object that is being clicked on|
+|MaxLength| Int | The max amount of characters allowed in the textbox, if nil defaults to 999999|
 
 ### TextStyle
 |Field Name|Type|Description|
