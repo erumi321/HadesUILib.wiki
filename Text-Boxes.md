@@ -51,9 +51,10 @@ This will create a new Textbox and myTextbox will be the object that is created.
 To call any function type ErumiUILib.Textbox.FunctionName(Arguments)
 |Function Name|Arguments|Description|
 |--|--|--|
-|Update| Textbox Object, string| Sets the textbox's current text to the string (Will not update the cursor position)|
-|Write| Textbox Object, string | Inserts the string into the textbox's text at the cursor position|
-|Delete| Textbox Object, Int | Deletes the number of characters equal to the passed in int starting from the cursor and going left|
-|SetCursorPosition| Textbox Object, int | Sets the Textbox's cursor position to the passed in int|
-|GetText| Textbox Object| returns a string of the textbox's current text|
-|SetText| Textbox Object, string| Sets the passd in textbox's text to the passed in string and sets the cursor position to the end|
+|Update| Textfield Object, string| Sets the textbox's current text to the string (Will not update the cursor position)|
+|Write| Textfield Object, string | Inserts the string into the textbox's text at the cursor position|
+|Delete| Textfield Object, Int | Deletes the number of characters equal to the passed in int starting from the cursor and going left|
+|SetCursorPosition| Textfield Object, int | Sets the Textbox's cursor position to the passed in int|
+|GetText| Textfield Object| returns a string of the textbox's current text|
+|SetText| Textfield Object, string| Sets the passd in textbox's text to the passed in string and sets the cursor position to the end|
+|Destroy| A Textfield Object| Destroys the Textfield and all children components|
