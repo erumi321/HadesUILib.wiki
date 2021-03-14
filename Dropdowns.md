@@ -26,7 +26,7 @@ To create a new Dropdown call:
 					IsEnabled = false,
 					Text = "Entry 1",
 					Offset = {X = 0, Y = 0},
-					Juestification = "Center"
+					Justification = "Center"
 				},
 				{
 					event = function(dropdown)
@@ -50,6 +50,8 @@ This will create a new UI element, and myDropdown will be the object of that ele
 |Y| Int | The Y position of the base of the dropdown|
 |GeneralOffset| Table(ints only) | The values used when the Offset inside the individual items is nil, X is the offset of the Text on the X axis, Y is the offset of the text on the Y axis.|
 |GeneralFontSize| Int | The value used when the FontSize inside the individual items is nil, the size of the font of the text in the dropdown items|
+|Font| String (a font name) | Used when Items has no Font override, is the font for all items|
+|Justification| String (Left, Center, Right) | Used when determining Justification of textbox inside dropdown if Items have no override|
 |Items| Table | A table of the dropdown options that can be selected|
 ## Items:
 |Field Name|Type|Description|
@@ -60,6 +62,8 @@ This will create a new UI element, and myDropdown will be the object of that ele
 |Text| String | The text displayed inside the option and on the dropdown's base when chosen|
 |Offset| Table (ints only) | Will override the GeneralOffset table with these values,X is the offset of the Text on the X axis, Y is the offset of the text on the Y axis|
 |FontSize| Int | Will override the GeneralFontSize value, the size of the font of the text in the dropdown items|
+|Font| String (a font name) | Used as the font inside the textbox in the option|
+|Justification| String (Left, Center, Right) | Used as the Justification inside the textbox in the option|
 
 # Dropdown Functions
 To call any function type ErumiUILib.Dropdown.FunctionName(Arguments)
