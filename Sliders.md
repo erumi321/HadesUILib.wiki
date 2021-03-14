@@ -1,7 +1,7 @@
 # Creation
 To create a new slider call:
 ```lua
-local mySlider = ErumiUILib.Slider.CreateNew(screen,
+	local mySlider = ErumiUILib.Slider.CreateSlider(screen,
 	{ Name = "Slider1",
 	Group = "Combat_Menu",
 	ShowSlider = true,
@@ -10,9 +10,10 @@ local mySlider = ErumiUILib.Slider.CreateNew(screen,
 	ItemWidth = 3,
 	Image = "ShrineMeterBarFill",
 	Scale = {ButtonsX = 0.01249999999, ButtonsY = 0.25, ImageX = 0.75, ImageY = 1.25},
-	X = 100,
-	Y = 100,
-	SliderOffsetX = 85})
+	X = 800,
+	Y = 500,
+	SliderOffsetX = 85,
+	Color = {1,1,1,1}})
 ```
 This will create a new slider and mySlider will be the object that is created.
 
@@ -27,6 +28,7 @@ This will create a new slider and mySlider will be the object that is created.
 |X| Int | The starting X position of the buttons and slider|
 |Y| Int | The starting Y position of the buttons and slider|
 |SliderOffSetX| Int | The offset on the X axis for the slider as scaling it up will cause it to create more and more offset|
+|Color| A Color | An optional field that will dye the slider image that color, white won't change anything. If nil then nothing will change|
 # Slider Functions
 To create an event and provide functionality besides clicking on the slider call:
 ```lua
