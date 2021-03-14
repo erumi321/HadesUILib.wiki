@@ -16,6 +16,7 @@ To create a new Textbox call:
 			Justification = "Left",
 			Offset = {X = -235, Y = -60},
 		},
+                ShowCursor = true,
 		CursorColor = {1,0,0,1},
 		CursorSpacing = 10,
 		OnFocus = function (textbox)
@@ -34,6 +35,7 @@ This will create a new Textbox and myTextbox will be the object that is created.
 |Scale| Table(ints only) | The scale of the base of the textbox, X is the X scale, and Y is the Y scale|
 |BackgroundColor| Color | The color of the background of the textbox|
 |TextStyle| Table(see below) | The formatting for the text inside the textbox|
+|ShowCursor| Bool | The default value for showing a cursor or not, true show the cursor, false don't|
 |CursorColor| Color | The color of the cursor|
 |CursorSpacing| Int | The space from one character to the cursor|
 |OnFocus| Function(textbox object) | Runs the function when the textbox is clicked on,  is passed the textbox object that is being clicked on|
@@ -57,4 +59,5 @@ To call any function type ErumiUILib.Textbox.FunctionName(Arguments)
 |SetCursorPosition| Textfield Object, int | Sets the Textbox's cursor position to the passed in int|
 |GetText| Textfield Object| returns a string of the textbox's current text|
 |SetText| Textfield Object, string| Sets the passd in textbox's text to the passed in string and sets the cursor position to the end|
+|ShowCursor| Textfield Object, bool | Shows or hides cursor depending on bool ,if true show cursor, if false don't show cursor|
 |Destroy| A Textfield Object| Destroys the Textfield and all children components|
