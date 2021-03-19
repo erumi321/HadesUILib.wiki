@@ -3,26 +3,29 @@ To create a new Dropdown call:
 ```lua
     local myScroll = ErumiUILib.ScrollingList.CreateScrollingList(
 		screen, {
-			Name = "MyScrollingList", 
-			Group = "Combat_Menu",
-			Scale = {X = 1, Y = 1},
-			Padding = {X = 0, Y = 5},
-			X = 600, Y = 300,
-            ImageStyle = {
-                Image = "GUI\\Screens\\SeasonalItem",
-                Offset = {X = -375, Y = 0},
-            },
-			GeneralOffset = {X = -325, Y = -25},
-			GeneralFontSize = 15,
-			Justification = "Left",
-			Font = "AlegreyaSansSCBold",
-            ItemsPerPage = 2,
-            ArrowStyle = {
-                Offset = {X = 500, Y = 0},
-                Scale = 1,
-                CreationPositions = {Style = "Custom", Positions = {2,1}}
-            },
-			DeEnabledColor = {1,0,0,0.33},
+				Name = "MyScrollingList", 
+				Group = "GardenBoxGroup",
+				Scale = {X = 0.6, Y = 1},
+				Padding = {X = 0, Y = 5},
+				X = 1550, Y = 115,
+				ImageStyle = {
+					Image = "GUI\\Screens\\SeasonalItem",
+					Offset = {X = -225, Y = 0},
+				},
+				GeneralOffset = {X = -195, Y = -25},
+				GeneralFontSize = 18,
+				Justification = "Left",
+				Font = "AlegreyaSansSCBold",
+				ItemsPerPage = 9,
+				ArrowStyle = {
+					Offset = {X = 325, Y = 0},
+					Scale = 1,
+					CreationPositions = {Style = "TB"}
+				},
+				DescriptionFontSize = 13,
+				DescriptionOffset = {X = -195, Y = 0},
+				DescriptionColor = Color.Yellow,
+				DeEnabledColor = {1,0,0,0.33},
 			Items = {
 				{
 					event = function(list)
@@ -30,6 +33,7 @@ To create a new Dropdown call:
 					end,
 					Text = "I'm not enabled",
 					IsEnabled = false
+                                        Description = "Denabled's desc"
 				},
 				{
 					event = function(list)
@@ -38,6 +42,7 @@ To create a new Dropdown call:
 					Text = "Entry 1",
 					Offset = {X = 0, Y = 0},
 					Justification = "Center"
+                                        Description = "Entry1's desc"
 				},
 				{
 					event = function(list)
@@ -45,7 +50,8 @@ To create a new Dropdown call:
 					end,
 					Text = "Entry 2",
 					FontSize = 20,
-					Font = "MonospaceTypewriterBold"
+					Font = "MonospaceTypewriterBold",
+                                        Description = "Entry2's desc"
 				},
                 {
 					event = function(list)
@@ -54,9 +60,11 @@ To create a new Dropdown call:
 					Text = "Entry 3",
 					ImageStyle = {
 						Image = "Tilesets\\Gameplay\\Gameplay_Gemstones_01",
-						Offset = {X = -375, Y = 0},
-						Scale = 0.7
+						Offset = {X = -225, Y = 0},
+						Scale = 0.7,
+                                                
 					},
+                                        Description = "Entry3's desc"
 				},
 			},
 		})
@@ -76,6 +84,9 @@ This will create a new UI element, and myScroll will be the object of that eleme
 |Font| String (a font name) | Used when Items has no Font override, is the font for all items|
 |ItemsPerPage| Int | The amount of items displayable per page before you must go to the next one, MUST BE GREATER THEN 1|
 |ArrowStyle| Table (see below) | The style of the arrows that are used to swap pages|
+|DescriptionFontSize| int | The fontsize of the description textboxes of the items|
+|DescriptionOffset| table (only ints) | The offset of the description textboxes, X is the X offset, Y is the Y offset|
+|DescriptionColor| Color| The color of the description text|
 |DeEnabledColor| Color | The color of the outline of the items when de-enabled (the alpha will effect the background itself while the R, G, B will effect the colored outline)|
 |Items| Table (see below)| A table of the items that is created|
 ## Items:
@@ -88,6 +99,7 @@ This will create a new UI element, and myScroll will be the object of that eleme
 |FontSize| Int | Will override the GeneralFontSize value, the size of the font of the text in the dropdown items|
 |Font| String (a font name) | Overrides the Font arg. Used as the font inside the textbox in the option|
 |Justification| String (Left, Center, Right) | Overrides the Justification arg. Used as the Justification inside the textbox in the option|
+|Description| string | The text in the description textbox, uses the base args style unless the fields are overwritten in the item|
 
 ## Arrow Style
 Used to determine the look of the arrows that change pages.
