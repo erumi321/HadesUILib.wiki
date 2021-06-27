@@ -32,14 +32,14 @@ This will create a new slider and mySlider will be the object that is created.
 # Slider Functions
 To create an event and provide functionality besides clicking on the slider call:
 ```lua
-ErumiUILib.Slider.CreateListener, mySlider, {
+ErumiUILib.Slider.CreateListener(mySlider, {
 	AlwaysUpdate = true, 
 	OnPass = false,
 	eventIndex = "30",
 	sliderEvent = function(sliderProgess, sliderEventArgs, slider)
 		DebugPrint({Text = "ALWAYS"})
 	end,
-	sliderEventArgs = {}}
+	sliderEventArgs = {}})
 ```
 |Field Name|Type|Description|
 |-----------|----|----------|
